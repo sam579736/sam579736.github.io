@@ -88,18 +88,20 @@
     </div>
 
     <script>
-        // ==================== 在这里添加新照片 ====================
+        // ==================== Add new photos here ====================
         const photos = [
-            { src: "photo/sfc_kirbyss.jpg", alt: "Kirby" },
-            { src: "photo/sfc_kirbyssz.jpg", alt: "Kirby 2" },
-            // 新增照片请照下面格式添加：
-            // { src: "photo/你的照片文件名.jpg", alt: "简单描述" },
+            // { src: "photo/filename.jpg", alt: "description" },
         ];
 
         // 自动生成照片墙
         function loadPhotos() {
             const grid = document.getElementById('photoGrid');
             grid.innerHTML = '';
+
+            if (photos.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;opacity:.65;padding:60px 0;font-size:15px;">No photos yet.</p>';
+                return;
+            }
 
             photos.forEach(photo => {
                 const item = document.createElement('div');
