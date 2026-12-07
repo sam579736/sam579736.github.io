@@ -51,7 +51,8 @@
                         <a href="#" title="Sam's Personal Homepage">Sam's</a>
                     </h1>
                     <p class="panel-cover__subtitle panel-subtitle iUp">Personal Homepage</p>
-                    <audio src="music/Cavalleria rusticana.mp3" loop="loop" controls="controls" autoplay="autoplay"></audio>
+                    <audio id="bgm" controls="controls" preload="none"></audio>
+                    <p id="now-playing" style="margin:8px 0 0;font-size:13px;opacity:.65;letter-spacing:.5px;"></p>
                     <hr class="panel-cover__divider iUp" />
                     
                     <p id="description" class="panel-cover__description iUp">
@@ -196,5 +197,51 @@
 
     <script type="text/javascript" src="./assets/js/main.js"></script>
     <script type="text/javascript" src="./assets/js/theme-loader.js"></script>
+    <script>
+    (function () {
+        var TRACKS = [
+            "music/Cavalleria rusticana.mp3",
+            "music/In The Mirror.mp3",
+            "music/Simon & Garfunkel _ Disturbed - The Sound Of Silence (piano cover).mp3"
+        ];
+
+        var audio = document.getElementById("bgm");
+        var label = document.getElementById("now-playing");
+        if (!audio) { return; }
+
+        var bag = [];
+
+        function shuffle(arr) {
+            for (var i = arr.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+            }
+            return arr;
+        }
+
+        function titleOf(path) {
+            return decodeURIComponent(path.split("/").pop().replace(/\.mp3$/i, "").replace(/_/g, " "));
+        }
+
+        function pick() {
+            if (!bag.length) { bag = shuffle(TRACKS.slice()); }
+            var track = bag.pop();
+            audio.src = encodeURI(track);
+            label.textContent = "Now playing: " + titleOf(track);
+        }
+
+        function safePlay() {
+            var p = audio.play();
+            if (p && p.catch) { p.catch(function () {}); }
+        }
+
+        pick();
+
+        audio.addEventListener("ended", function () {
+            pick();
+            safePlay();
+        });
+    })();
+    </script>
 </body>
 </html>
